@@ -493,7 +493,7 @@ impl ExprLinter for MissingTo {
         if !next_is_verb
             && matches!(
                 next_upos,
-                Some(UPOS::ADV | UPOS::ADJ | UPOS::ADP | UPOS::SCONJ | UPOS::CCONJ)
+                Some(UPOS::ADV | UPOS::ADJ | UPOS::ADP | UPOS::SCONJ | UPOS::CCONJ | UPOS::NUM)
             )
         {
             return None;
@@ -922,5 +922,18 @@ mod tests {
     fn no_lint_if_need_be() {
         assert_no_lints("We can improve it if need be.", test_linter());
         assert_no_lints("If need be, we can improve it.", test_linter());
+    }
+
+    #[test]
+    fn no_lint_expects_zero_worship_issue_5092() {
+        assert_no_lints(
+            "One person in the cosmos who expects zero worship, demands zero obedience.",
+            test_linter(),
+        );
+    }
+
+    #[test]
+    fn no_lint_needs_zero_downtime() {
+        assert_no_lints("The migration needs zero downtime.", test_linter());
     }
 }
